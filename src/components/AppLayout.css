@@ -1,0 +1,412 @@
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--gradient-outer-bg);
+}
+
+/* Identitas toko */
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-input);
+  background: var(--gradient-sidebar);
+  color: var(--color-on-primary);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.brand-mark-sm {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+
+.brand-wordmark {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.45px;
+  line-height: 1.15;
+  color: var(--color-on-primary);
+}
+
+.brand-dot {
+  color: var(--palette-pastel-pink);
+}
+
+.brand-dot-dark {
+  color: var(--color-primary);
+}
+
+.brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--palette-baby-pink);
+  opacity: 0.85;
+}
+
+/* Sidebar Desktop (>= 1024px) */
+.app-sidebar {
+  display: none;
+}
+
+/* Topbar HP & Tablet (< 1024px) */
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: var(--topbar-height);
+  padding: var(--space-sm) var(--space-lg);
+  background-color: var(--color-canvas);
+  border-bottom: 1px solid var(--color-border-hairline);
+  box-shadow: var(--shadow-elevation-1);
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.topbar-nav {
+  display: none;
+}
+
+.topbar-login-btn {
+  padding: var(--space-sm) var(--space-md);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* Konten utama */
+.app-main {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-md);
+  padding-bottom: calc(var(--bottom-nav-height) + var(--space-xl));
+}
+
+.app-main-surface {
+  width: 100%;
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-mockup);
+  box-shadow: var(--shadow-elevation-1);
+  padding: var(--space-lg);
+}
+
+.app-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Bottom Navigation mengambang di HP (< 768px) */
+.app-bottom-nav {
+  position: fixed;
+  left: var(--space-sm);
+  right: var(--space-sm);
+  bottom: calc(var(--space-sm) + env(safe-area-inset-bottom));
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-height: var(--bottom-nav-height);
+  padding: var(--space-xs);
+  background: var(--gradient-sidebar);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sidebar);
+}
+
+.app-bottom-nav-kasir {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.bottom-nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xxs);
+  min-height: var(--touch-target-min);
+  padding: var(--space-xs);
+  border-radius: var(--radius-compact);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--palette-baby-pink);
+  transform: scale(1);
+  transition:
+    transform var(--duration-spring) var(--ease-spring),
+    color var(--duration-feedback) var(--ease-standard),
+    background-color var(--duration-feedback) var(--ease-standard);
+}
+
+.bottom-nav-link:active {
+  transform: scale(0.93);
+  transition-duration: var(--duration-press), var(--duration-feedback), var(--duration-feedback);
+}
+
+.bottom-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bottom-nav-link-active {
+  background-color: var(--color-canvas);
+  color: var(--color-primary-hover);
+  font-weight: 600;
+  box-shadow: var(--shadow-elevation-1);
+}
+
+/* Tablet (768px - 1023px) */
+@media (min-width: 768px) {
+  .app-topbar {
+    gap: var(--space-md);
+    padding: var(--space-sm) var(--space-lg);
+  }
+
+  .topbar-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-width: 0;
+    overflow-x: auto;
+  }
+
+  .topbar-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: var(--touch-target-min);
+    padding: 0 var(--space-md);
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+    flex-shrink: 0;
+    transform: translateY(0) scale(1);
+    transition:
+      transform var(--duration-spring) var(--ease-spring),
+      background-color var(--duration-feedback) var(--ease-standard),
+      color var(--duration-feedback) var(--ease-standard);
+  }
+
+  .topbar-link:hover {
+    background-color: var(--color-canvas-soft);
+    color: var(--color-primary-hover);
+    transform: translateY(-1px) scale(1.02);
+  }
+
+  .topbar-link:active {
+    transform: translateY(1px) scale(0.95);
+    transition-duration: var(--duration-press), var(--duration-feedback), var(--duration-feedback);
+  }
+
+  .topbar-link-active {
+    background: var(--gradient-sidebar);
+    color: var(--color-on-primary);
+    font-weight: 600;
+    box-shadow: var(--shadow-elevation-1);
+  }
+
+  .app-main {
+    padding: var(--space-lg);
+    padding-bottom: var(--space-xxl);
+  }
+
+  .app-main-surface {
+    padding: var(--space-xl);
+  }
+
+  .app-bottom-nav {
+    display: none;
+  }
+}
+
+/* Desktop (>= 1024px) — Floating rounded sidebar ala referensi FoodMeal */
+@media (min-width: 1024px) {
+  .app-shell {
+    flex-direction: row;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+  }
+
+  .app-topbar {
+    display: none;
+  }
+
+  .app-sidebar {
+    position: sticky;
+    top: var(--space-lg);
+    height: calc(100vh - var(--space-xxl));
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    padding: var(--space-xl) var(--space-lg);
+    background: var(--gradient-sidebar);
+    border-radius: var(--radius-mockup);
+    box-shadow: var(--shadow-sidebar);
+  }
+
+  .sidebar-brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xxs);
+    padding: var(--space-xs) var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--color-sidebar-glass-border);
+  }
+
+  .sidebar-nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    overflow-y: auto;
+  }
+
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    min-height: 48px;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-on-primary);
+    transform: translateX(0) scale(1);
+    transition:
+      transform var(--duration-spring) var(--ease-spring),
+      background-color var(--duration-feedback) var(--ease-standard),
+      color var(--duration-feedback) var(--ease-standard),
+      box-shadow var(--duration-feedback) var(--ease-standard);
+  }
+
+  .sidebar-link-icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-sidebar-glass);
+    color: var(--color-on-primary);
+    flex-shrink: 0;
+  }
+
+  .sidebar-link:hover {
+    background-color: var(--color-sidebar-glass);
+    transform: translateX(3px);
+  }
+
+  .sidebar-link:active {
+    transform: translateX(1px) scale(0.96);
+    transition-duration: var(--duration-press), var(--duration-feedback), var(--duration-feedback), var(--duration-feedback);
+  }
+
+  /* Pill putih aktif persis seperti referensi FoodMeal */
+  .sidebar-link-active {
+    background-color: var(--color-canvas);
+    color: var(--color-primary-hover);
+    font-weight: 700;
+    box-shadow: var(--shadow-elevation-1);
+  }
+
+  .sidebar-link-active .sidebar-link-icon-wrap {
+    background-color: var(--color-pill-tag-bg);
+    color: var(--color-primary-press);
+  }
+
+  .sidebar-link-label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .nav-icon {
+    flex-shrink: 0;
+  }
+
+  /* Kartu profil lembut di bagian bawah sidebar */
+  .sidebar-profile-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    border-radius: var(--radius-card);
+    background-color: var(--color-sidebar-glass-card);
+    box-shadow: var(--shadow-elevation-1);
+  }
+
+  .account-preview {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .account-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-pill);
+    background: var(--gradient-sidebar);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-on-primary);
+    flex-shrink: 0;
+  }
+
+  .account-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .account-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .account-role {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-primary-hover);
+  }
+
+  .app-main {
+    padding: 0;
+    display: flex;
+  }
+
+  .app-main-surface {
+    flex: 1;
+    padding: var(--space-xxl);
+    box-shadow: var(--shadow-elevation-2);
+  }
+}

@@ -1,0 +1,130 @@
+/* Token desain Crumbella Bakery — Palet Dusty Rose & Blush (harmonisasi WCAG AA) */
+:root {
+  /* Palet inti dari referensi Dusty Rose / Blush Pink */
+  --palette-dusty-rose: #b76e79;
+  --palette-rose-pink: #d48fa1;
+  --palette-blush-pink: #e8b4c2;
+  --palette-pastel-pink: #f7d7e3;
+  --palette-baby-pink: #fdeef3;
+  --palette-soft-pink: #f4c2cc;
+
+  /* Warna utama & permukaan (kontras WCAG AA >= 4.5:1) */
+  --color-primary: #9e4d5d;
+  --color-primary-hover: #853d4b;
+  --color-primary-press: #6b2f3b;
+  --color-primary-soft: #b76e79;
+  --color-secondary-hover-bg: #fdeef3;
+  --color-pill-tag-bg: #f7d7e3;
+  --color-pill-tag-text: #6b2f3b;
+
+  /* Gradien & shell sidebar ala referensi FoodMeal */
+  --color-sidebar-start: #a85566;
+  --color-sidebar-end: #7d3645;
+  --gradient-sidebar: linear-gradient(175deg, var(--color-sidebar-start) 0%, var(--color-sidebar-end) 100%);
+  --gradient-summary-card: linear-gradient(135deg, #b05c6d 0%, #853d4b 58%, #5e2934 100%);
+  --gradient-outer-bg: linear-gradient(145deg, #f9e6ec 0%, #f5dce5 48%, #f8edf1 100%);
+  --gradient-login-bg:
+    radial-gradient(circle at 14% 18%, rgba(244, 194, 204, 0.72) 0%, rgba(244, 194, 204, 0) 48%),
+    radial-gradient(circle at 86% 12%, rgba(212, 143, 161, 0.45) 0%, rgba(212, 143, 161, 0) 44%),
+    radial-gradient(circle at 72% 84%, rgba(232, 180, 194, 0.55) 0%, rgba(232, 180, 194, 0) 48%),
+    #fdf6f8;
+
+  --color-dark-shell: #4a2530;
+  --color-dark-shell-hover: #5e2f3d;
+  --color-dark-shell-press: #3a1c25;
+  --color-dark-shell-border: #8a5665;
+  --color-dark-shell-muted: #f7d7e3;
+
+  --color-sidebar-glass: rgba(255, 255, 255, 0.16);
+  --color-sidebar-glass-card: rgba(255, 240, 245, 0.92);
+  --color-sidebar-glass-border: rgba(255, 255, 255, 0.28);
+
+  --color-canvas: #ffffff;
+  --color-canvas-soft: #fcf5f7;
+  --color-canvas-cream: #fdeef3;
+  --color-surface-selected: #fef5f8;
+  --color-backdrop: rgba(58, 31, 40, 0.42);
+
+  /* Warna khusus cetak thermal hitam-putih */
+  --color-print-ink: #000000;
+  --color-print-paper: #ffffff;
+
+  /* Teks (tinta plum-cokelat hangat, bukan hitam murni) */
+  --color-text-primary: #3a1f28;
+  --color-text-secondary: #5d3b46;
+  --color-text-muted: #78535f;
+  --color-text-muted-soft: #6d4a56;
+  --color-text-muted-cream: #684551;
+  --color-on-primary: #ffffff;
+
+  /* Garis & kontrol interaktif */
+  --color-border-hairline: #f0d9e0;
+  --color-border-input: #a16f7d;
+  --color-border-input-hover: #855261;
+  --color-border-focus: #9e4d5d;
+  --color-focus-ring: #6b2f3b;
+  --color-focus-ring-on-dark: #ffffff;
+
+  /* Status semantik (selaras palet rose & sage) */
+  --color-error-bg: #fdf0f3;
+  --color-error-border: #c42b57;
+  --color-error-text: #9d173f;
+
+  --color-success-bg: #edf8f3;
+  --color-success-border: #2a7f62;
+  --color-success-text: #1b6049;
+
+  --color-warning-bg: #fdf6ec;
+  --color-warning-border: #a87228;
+  --color-warning-text: #7e5216;
+
+  --color-info-bg: #fdeef3;
+  --color-info-border: #b76e79;
+  --color-info-text: #7c3544;
+
+  --color-disabled-bg: #f1e4e8;
+  --color-disabled-text: #856871;
+
+  /* Tipografi */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', 'SF Pro Display', system-ui, -apple-system, sans-serif;
+
+  /* Radius (bulat lembut ala referensi FoodMeal) */
+  --radius-none: 0px;
+  --radius-xs: 6px;
+  --radius-input: 12px;
+  --radius-compact: 14px;
+  --radius-card: 20px;
+  --radius-mockup: 28px;
+  --radius-pill: 9999px;
+
+  /* Spacing */
+  --space-xxs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-xxl: 32px;
+  --space-huge: 64px;
+
+  /* Elevasi tint Dusty Rose / Plum */
+  --shadow-elevation-1: 0 4px 16px rgba(133, 61, 75, 0.08), 0 1px 3px rgba(133, 61, 75, 0.05);
+  --shadow-elevation-2: 0 14px 36px rgba(107, 47, 59, 0.14), 0 4px 12px rgba(133, 61, 75, 0.08);
+  --shadow-sidebar: 0 18px 40px rgba(125, 54, 69, 0.28), 0 6px 14px rgba(125, 54, 69, 0.14);
+  --shadow-summary: 0 12px 28px rgba(107, 47, 59, 0.24), 0 4px 10px rgba(107, 47, 59, 0.12);
+  --shadow-sticky-bar: 0 -6px 24px rgba(133, 61, 75, 0.12);
+
+  /* Motion */
+  --duration-feedback: 160ms;
+  --duration-panel: 220ms;
+  --duration-spring: 380ms;
+  --duration-press: 110ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Layout & target sentuh */
+  --sidebar-width: 248px;
+  --topbar-height: 64px;
+  --bottom-nav-height: 70px;
+  --touch-target-min: 44px;
+}

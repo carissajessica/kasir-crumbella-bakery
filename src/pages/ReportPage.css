@@ -1,0 +1,407 @@
+.report-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.report-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 1024px) {
+  .report-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.report-header-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.report-title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.45px;
+  color: var(--color-primary-hover);
+}
+
+@media (min-width: 768px) {
+  .report-title {
+    font-size: 30px;
+  }
+}
+
+.report-subtitle {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+}
+
+/* Tata letak tombol aksi header rapi di HP */
+.report-header-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.report-header-actions > button:first-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .report-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    width: auto;
+    flex-shrink: 0;
+  }
+}
+
+/* Filter periode */
+.report-filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-card);
+}
+
+.report-filter-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .report-filter-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.report-date-range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  width: 100%;
+}
+
+@media (min-width: 480px) {
+  .report-date-range {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .report-date-range {
+    display: flex;
+    width: auto;
+    align-items: center;
+  }
+}
+
+.report-date-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .report-date-field {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+}
+
+.report-date-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.report-feedback-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* KPI Grid */
+.report-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+@media (max-width: 479px) {
+  .report-kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .report-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.report-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-elevation-1);
+}
+
+.report-kpi-label {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.report-kpi-value {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  line-height: 1.1;
+  color: var(--color-primary-hover);
+}
+
+.report-kpi-dark {
+  background: var(--gradient-summary-card);
+  border-color: transparent;
+  box-shadow: var(--shadow-summary);
+}
+
+.report-kpi-dark .report-kpi-label {
+  color: var(--palette-baby-pink);
+}
+
+.report-kpi-dark .report-kpi-value {
+  color: var(--color-on-primary);
+}
+
+/* Ringkasan split Tunai vs QRIS */
+.report-payment-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+
+@media (min-width: 600px) {
+  .report-payment-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.report-split-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg) var(--space-xl);
+  background-color: var(--color-canvas-soft);
+  border: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-card);
+}
+
+.report-split-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.report-split-count {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.report-split-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.report-mobile-badges {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+/* Rekap 2 kolom */
+.report-recap-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+
+@media (min-width: 1024px) {
+  .report-recap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.report-surface {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-elevation-1);
+  overflow: hidden;
+}
+
+.report-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-xl);
+  border-bottom: 1px solid var(--color-border-hairline);
+}
+
+.report-section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+/* Status loading / empty / error */
+.report-state {
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-xxl) var(--space-xl);
+  text-align: center;
+}
+
+.report-empty-icon {
+  color: var(--color-text-muted);
+}
+
+.report-state-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.report-state-desc {
+  max-width: 420px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+/* Tabel */
+.report-table-wrap {
+  overflow-x: auto;
+}
+
+.report-table-desktop {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .report-table-desktop {
+    display: block;
+  }
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.report-table th {
+  padding: var(--space-md) var(--space-lg);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted-soft);
+  background-color: var(--color-canvas-soft);
+  border-bottom: 1px solid var(--color-border-hairline);
+  white-space: nowrap;
+}
+
+.report-table td {
+  padding: var(--space-md) var(--space-lg);
+  vertical-align: middle;
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-border-hairline);
+}
+
+.report-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.report-cell-strong {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.report-cell-nowrap {
+  white-space: nowrap;
+}
+
+/* Mobile cards */
+.report-mobile-list {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .report-mobile-list {
+    display: none;
+  }
+}
+
+.report-mobile-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-lg);
+  border-bottom: 1px solid var(--color-border-hairline);
+}
+
+.report-mobile-card:last-child {
+  border-bottom: none;
+}
+
+.report-mobile-top,
+.report-mobile-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.report-mobile-total {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.report-mobile-meta {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.report-receipt-modal {
+  max-width: 480px;
+  gap: var(--space-lg);
+}

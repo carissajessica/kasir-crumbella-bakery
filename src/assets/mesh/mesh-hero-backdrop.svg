@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="620" viewBox="0 0 1440 620" role="img" aria-labelledby="mesh-title mesh-desc" preserveAspectRatio="xMidYMid slice">
+<title id="mesh-title">ledgerline gradient mesh backdrop</title>
+<desc id="mesh-desc">Original asymmetric bezier mesh in cream, amber, lavender, indigo, ruby and magenta, softly blurred in sRGB with a calm white wash behind the hero text.</desc>
+<defs>
+<filter id="mesh-blur" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+  <feGaussianBlur in="SourceGraphic" stdDeviation="68"/>
+</filter>
+<linearGradient id="calm-wash" x1="0" y1="1" x2="0.72" y2="0">
+  <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+  <stop offset="0.34" stop-color="#ffffff" stop-opacity="0.90"/>
+  <stop offset="0.58" stop-color="#ffffff" stop-opacity="0.62"/>
+  <stop offset="0.80" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect width="1440" height="620" fill="#ffffff"/>
+<g filter="url(#mesh-blur)">
+<path d="M -120 170 C 240 30 520 110 700 250 C 830 355 650 520 380 565 C 110 610 -175 420 -120 170 Z" fill="#f5e9d4" fill-opacity="0.92"/>
+<path d="M 280 40 C 460 -10 625 80 665 215 C 695 320 560 405 425 385 C 290 365 215 250 238 155 C 250 104 230 70 280 40 Z" fill="#9b6829" fill-opacity="0.34"/>
+<path d="M 395 -140 C 700 -55 875 115 915 300 C 945 435 765 530 618 476 C 468 420 372 240 415 115 C 442 40 355 -55 395 -140 Z" fill="#b9b9f9" fill-opacity="0.78"/>
+<path d="M 900 -95 C 1130 15 1275 180 1252 365 C 1235 478 1080 528 968 452 C 842 372 812 198 855 75 C 875 22 858 -40 900 -95 Z" fill="#533afd" fill-opacity="0.46"/>
+<path d="M 1115 55 C 1325 32 1508 158 1526 342 C 1540 465 1380 548 1236 505 C 1112 468 1034 318 1056 195 C 1068 126 1052 74 1115 55 Z" fill="#ea2261" fill-opacity="0.4"/>
+<path d="M 615 25 C 800 -18 985 68 1038 222 C 1075 335 942 432 808 421 C 672 410 582 296 594 182 C 601 113 565 47 615 25 Z" fill="#f96bee" fill-opacity="0.36"/>
+</g>
+<rect width="1440" height="620" fill="url(#calm-wash)"/>
+</svg>

@@ -1,0 +1,284 @@
+.history-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.history-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+@media (min-width: 768px) {
+  .history-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.history-header-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  max-width: 640px;
+}
+
+.history-title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.45px;
+  color: var(--color-primary-hover);
+}
+
+@media (min-width: 768px) {
+  .history-title {
+    font-size: 30px;
+  }
+}
+
+.history-subtitle {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+}
+
+/* Laporan ringkas hari ini (Admin saja) */
+.history-report-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+
+@media (min-width: 600px) {
+  .history-report-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.report-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-elevation-1);
+}
+
+.report-tile-label {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.report-tile-value {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+  line-height: 1.1;
+  color: var(--color-primary-hover);
+}
+
+.report-tile-accent {
+  background: var(--gradient-summary-card);
+  border-color: transparent;
+  box-shadow: var(--shadow-summary);
+}
+
+.report-tile-accent .report-tile-label {
+  color: var(--palette-baby-pink);
+}
+
+.report-tile-accent .report-tile-value {
+  color: var(--color-on-primary);
+}
+
+/* Permukaan daftar riwayat */
+.history-surface {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-elevation-1);
+  overflow: hidden;
+}
+
+/* Status Memuat / Kosong / Gagal */
+.history-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-xxl) var(--space-xl);
+  text-align: center;
+}
+
+.history-empty-icon {
+  color: var(--color-text-muted);
+}
+
+.history-state-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.history-state-desc {
+  max-width: 420px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+/* Tabel Desktop & Tablet (>= 768px) */
+.history-table-wrap {
+  display: none;
+  overflow-x: auto;
+}
+
+@media (min-width: 768px) {
+  .history-table-wrap {
+    display: block;
+  }
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.history-table th {
+  padding: var(--space-md) var(--space-lg);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted-soft);
+  background-color: var(--color-canvas-soft);
+  border-bottom: 1px solid var(--color-border-hairline);
+  white-space: nowrap;
+}
+
+.history-table td {
+  padding: var(--space-md) var(--space-lg);
+  vertical-align: middle;
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-border-hairline);
+}
+
+.history-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.history-row {
+  cursor: pointer;
+  transition: background-color var(--duration-feedback) var(--ease-standard);
+}
+
+.history-row:hover {
+  background-color: var(--color-canvas-soft);
+}
+
+.history-code {
+  font-weight: 500;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.history-total {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+/* Kartu HP (< 768px) */
+.history-mobile-list {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .history-mobile-list {
+    display: none;
+  }
+}
+
+.history-card-mobile {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  text-align: left;
+  background-color: var(--color-canvas);
+  border: 0;
+  border-bottom: 1px solid var(--color-border-hairline);
+  min-height: var(--touch-target-min);
+  transition: background-color var(--duration-feedback) var(--ease-standard);
+}
+
+.history-card-mobile:last-child {
+  border-bottom: none;
+}
+
+.history-card-mobile:hover {
+  background-color: var(--color-canvas-soft);
+}
+
+.history-mobile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.history-mobile-time {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.history-mobile-cashier {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.history-mobile-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-xs);
+}
+
+.history-mobile-badges {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.history-mobile-total {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+/* Modal Detail Nota */
+.history-detail-modal {
+  gap: var(--space-lg);
+}
+
+.history-detail-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+}
+
+.history-detail-code {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}

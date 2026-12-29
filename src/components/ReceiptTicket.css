@@ -1,0 +1,399 @@
+.receipt-widget {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.receipt-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+@media (min-width: 480px) {
+  .receipt-toolbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.receipt-size-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  background-color: var(--color-canvas-soft);
+  border: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-pill);
+}
+
+.size-pill {
+  min-height: var(--touch-target-min);
+  padding: var(--space-xs) var(--space-md);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: scale(1);
+  transition:
+    transform var(--duration-spring) var(--ease-spring),
+    background-color var(--duration-feedback) var(--ease-standard),
+    color var(--duration-feedback) var(--ease-standard);
+}
+
+.size-pill:hover {
+  transform: scale(1.02);
+}
+
+.size-pill:active {
+  transform: scale(0.94);
+  transition-duration: var(--duration-press), var(--duration-feedback), var(--duration-feedback);
+}
+
+.size-pill-active {
+  background-color: var(--color-canvas);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-elevation-1);
+}
+
+.receipt-action-btns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+@media (min-width: 480px) {
+  .receipt-action-btns {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+/* Kertas karcis / nota di layar */
+.receipt-paper {
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg);
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-border-hairline);
+  border-top: 5px solid var(--color-primary);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-elevation-1);
+  color: var(--color-text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.receipt-paper-58mm {
+  max-width: 290px;
+}
+
+.receipt-paper-80mm {
+  max-width: 380px;
+}
+
+.ticket-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xxs);
+}
+
+.ticket-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--space-xs);
+  border-radius: var(--radius-input);
+  background: var(--gradient-sidebar);
+  color: var(--color-on-primary);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ticket-store-name {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: var(--color-text-primary);
+}
+
+.ticket-store-meta {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  line-height: 1.35;
+}
+
+.ticket-status-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.ticket-badge-paid {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-success-bg);
+  border: 1px solid var(--color-success-border);
+  color: var(--color-success-text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.ticket-badge-qris {
+  background-color: var(--color-info-bg);
+  border-color: var(--color-info-border);
+  color: var(--color-info-text);
+}
+
+.ticket-badge-copy {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning-text);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.ticket-divider {
+  border-top: 1px dashed var(--color-border-input);
+}
+
+.ticket-info-grid {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  font-size: 12.5px;
+}
+
+.ticket-info-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.ticket-info-row dt {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.ticket-info-row dd {
+  margin: 0;
+  text-align: right;
+  color: var(--color-text-primary);
+}
+
+.ticket-strong {
+  font-weight: 600;
+}
+
+.ticket-items-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.ticket-items-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.ticket-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  font-size: 13px;
+}
+
+.ticket-item-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  min-width: 0;
+}
+
+.ticket-item-name {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.ticket-item-detail {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.ticket-item-subtotal {
+  font-weight: 500;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.ticket-totals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  font-size: 13px;
+}
+
+.ticket-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+  color: var(--color-text-primary);
+}
+
+.ticket-total-muted {
+  color: var(--color-text-muted);
+  font-size: 12.5px;
+}
+
+.ticket-grand-total {
+  padding-top: var(--space-xs);
+  padding-bottom: var(--space-xs);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.ticket-change-row {
+  font-weight: 600;
+  color: var(--color-success-text);
+}
+
+.ticket-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xs);
+}
+
+.ticket-footer-thanks {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.ticket-footer-note {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+/* Mode cetak thermal (58mm / 80mm) & Simpan PDF */
+@media print {
+  @page {
+    margin: 6mm;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .no-print,
+  .app-sidebar,
+  .app-topbar,
+  .app-bottom-nav,
+  .mobile-cart-bar {
+    display: none !important;
+  }
+
+  .modal-backdrop {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+
+  .modal-panel {
+    position: static !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  .receipt-print-target,
+  .receipt-print-target * {
+    visibility: visible !important;
+  }
+
+  .receipt-print-target {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    margin: 0 !important;
+    padding: 4mm !important;
+    border: none !important;
+    border-top: 2px solid var(--color-print-ink) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--color-print-ink) !important;
+    background: var(--color-print-paper) !important;
+  }
+
+  .receipt-paper-58mm {
+    width: 58mm !important;
+    max-width: 58mm !important;
+  }
+
+  .receipt-paper-80mm {
+    width: 80mm !important;
+    max-width: 80mm !important;
+  }
+
+  .ticket-logo {
+    background: var(--color-print-ink) !important;
+    color: var(--color-print-paper) !important;
+  }
+
+  .ticket-badge-paid,
+  .ticket-badge-copy {
+    background: var(--color-print-paper) !important;
+    color: var(--color-print-ink) !important;
+    border: 1px solid var(--color-print-ink) !important;
+  }
+
+  .ticket-store-meta,
+  .ticket-info-row dt,
+  .ticket-items-head,
+  .ticket-item-detail,
+  .ticket-total-muted,
+  .ticket-footer-note,
+  .ticket-change-row {
+    color: var(--color-print-ink) !important;
+  }
+
+  .ticket-divider {
+    border-top: 1px dashed var(--color-print-ink) !important;
+  }
+}
